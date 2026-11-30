@@ -220,3 +220,8 @@ h1 { margin-top: 0; }
 	/* Greeting card: fit narrow screens */
 	.greet { left: 16px; width: auto; } .greet strong { white-space: nowrap; }
 }
+/* Small phones: let the headline wrap naturally and a bit smaller (no stranded single words) */
+@media (max-width: 420px) {
+	h1 { font-size: 34px; }
+	h1 br { display: none; }
+}

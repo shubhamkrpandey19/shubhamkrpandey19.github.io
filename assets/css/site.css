@@ -188,3 +188,35 @@ nav.top .wrap { position: relative; }
 .greet button { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--dim); cursor: pointer; padding: 4px; }
 .greet button:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) { .greet { transition: opacity 0.2s; transform: none; } }
+
+/* Hero without the badge: headline starts at the top */
+h1 { margin-top: 0; }
+
+/* ---- Phone fixes ---- */
+@media (max-width: 860px) {
+	/* menu: fade at the right edge shows it scrolls; taller tap targets */
+	nav.top .links { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent);
+		padding-right: 24px; }
+	nav.top .links a { padding: 6px 0; }
+
+	/* News and Highlights: swipeable rows with a peek of the next card */
+	.grid, .grid.two { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+		margin: 24px -24px 0; padding: 0 24px 6px; scroll-padding-left: 24px; }
+	.grid::-webkit-scrollbar { display: none; }
+	.grid > .card { flex: 0 0 84%; scroll-snap-align: start; }
+	.card img { aspect-ratio: 16 / 11; }
+	.card p { font-size: 17px; }
+
+	/* Education: one degree per row, small logo on the right */
+	.edu { grid-template-columns: 1fr; }
+	.edu > div { border-left: 0; padding: 16px 110px 16px 18px; }
+	.edu > div:nth-child(n+2) { border-top: 1px solid var(--line); }
+	.edu > div::before { inset: 10px 14px 10px auto; width: 80px; opacity: 0.16; }
+
+	/* Contact: links in one wrapped row */
+	.contact .links { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+	.contact .links span { width: 100%; }
+
+	/* Greeting card: fit narrow screens */
+	.greet { left: 16px; width: auto; } .greet strong { white-space: nowrap; }
+}

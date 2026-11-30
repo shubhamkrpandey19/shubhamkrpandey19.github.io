@@ -17,7 +17,7 @@
 	<meta name="twitter:card" content="summary_large_image" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400&family=Caveat:wght@600&display=swap" />
-	<link rel="stylesheet" href="assets/css/site.css?v=8" />
+	<link rel="stylesheet" href="assets/css/site.css?v=10" />
 </head>
 <body>
 
@@ -31,7 +31,6 @@
 </div></nav>
 
 <header class="hero"><div class="wrap">
-	<span class="eyebrow"><b>Ph.D. 2027</b> Biological Engineering · University of Idaho</span>
 	<h1>Machine learning and<br />molecular simulation<br />for protein function.</h1>
 	<p class="lede">I’m Shubham, a <strong>Ph.D. candidate in Biological Engineering</strong> and a <strong>Research Administrator at IIDS</strong>, University of Idaho.</p>
 	<div class="actions">
@@ -166,7 +165,7 @@
 	function close() { card.classList.remove('in'); setTimeout(function () { card.remove(); }, 400); }
 	card.querySelector('button').addEventListener('click', close);
 	setTimeout(function () { card.classList.add('in'); }, 900);
-	setTimeout(close, 900 + 6000);
+	setTimeout(close, 900 + 3000); /* visible for 3 s */
 })();
 </script>
 <script>

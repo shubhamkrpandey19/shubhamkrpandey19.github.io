@@ -1,0 +1,120 @@
+/* Notebook page: graph paper, handwritten ink, red margin, highlighter titles. No images. */
+:root {
+	--paper: #fdfcf7; --grid: rgba(36, 70, 127, 0.10);
+	--ink: #1f3a7a;          /* blue ballpoint */
+	--ink-soft: #4a5f8f;
+	--red: #c0392b;          /* red pen for margin notes */
+	--margin-red: rgba(214, 69, 65, 0.45);
+	--hi: rgba(241, 179, 0, 0.42);   /* highlighter */
+	--sticky: #fff3a6;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { margin: 0; color: var(--ink); font: 20px/1.6 "Kalam", "Comic Sans MS", cursive;
+	background-color: var(--paper);
+	background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+	background-size: 24px 24px; -webkit-font-smoothing: antialiased; }
+a { color: var(--ink); text-decoration: underline; text-decoration-style: dashed; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { color: var(--red); }
+
+/* The page: content to the right of a red margin line; dates sit in the margin */
+.page { position: relative; max-width: 980px; margin: 0 auto; padding: 0 28px 60px 150px; }
+.page::before { content: ""; position: absolute; top: 0; bottom: 0; left: 128px; width: 2px; background: var(--margin-red); }
+
+/* Top line of the notebook page */
+nav.top { position: sticky; top: 0; z-index: 10; background: rgba(253, 252, 247, 0.92); border-bottom: 1px dashed rgba(36, 70, 127, 0.25); }
+nav.top .in { max-width: 980px; margin: 0 auto; padding: 10px 28px 10px 150px; display: flex; gap: 20px; align-items: baseline; flex-wrap: wrap; }
+nav.top .in a { text-decoration: none; color: var(--ink-soft); font-size: 19px; }
+nav.top .in a:hover { color: var(--red); }
+nav.top .in .cv { margin-left: auto; color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 10px; }
+
+/* Title block */
+header.title { padding: 56px 0 8px; position: relative; }
+.date { position: absolute; top: 20px; right: 0; color: var(--red); font-size: 19px; }
+h1 { margin: 0; font-size: clamp(48px, 7vw, 76px); line-height: 1; font-weight: 400; }
+h1 span { text-decoration: none; }
+.role { margin: 18px 0 0; font-size: 23px; color: var(--ink-soft); }
+.role b { color: var(--ink); font-weight: 400; }
+.quick { margin-top: 10px; display: flex; gap: 18px; flex-wrap: wrap; }
+
+/* Sticky note with the rotating quote */
+.sticky { position: relative; max-width: 560px; margin: 40px 0 10px 10px; padding: 30px 30px 26px; background: var(--sticky);
+	transform: rotate(-1.4deg); box-shadow: 0 2px 3px rgba(0,0,0,.08), 0 14px 26px -14px rgba(60, 50, 0, 0.45); }
+.sticky::before { content: ""; position: absolute; top: -12px; left: 50%; width: 96px; height: 24px; transform: translateX(-50%) rotate(2deg);
+	background: rgba(255, 255, 255, 0.6); border-left: 1px dashed rgba(0,0,0,.1); border-right: 1px dashed rgba(0,0,0,.1); }
+.sticky .lbl { color: var(--red); font-size: 18px; }
+#chalk-quote { margin: 6px 0 0; font-size: 27px; line-height: 1.3; color: #2b2b2b; }
+#chalk-quote .w { white-space: nowrap; }
+#chalk-quote .c { opacity: 0; animation: ink .16s ease forwards; }
+@keyframes ink { from { opacity: 0; } to { opacity: 1; } }
+#chalk-by { margin-top: 8px; text-align: right; color: #555; font-size: 20px; opacity: 0; transition: opacity .6s; }
+#chalk-by.in { opacity: 1; }
+.board-next { position: absolute; right: 14px; bottom: 6px; border: 0; background: none; cursor: pointer; font: inherit; font-size: 16px; color: #8a7a2a; }
+.board-next:hover { color: var(--red); }
+
+/* Sections */
+section { padding: 34px 0 6px; }
+h2 { display: inline; margin: 0; font-size: 36px; font-weight: 400; line-height: 1.3; padding: 0 6px;
+	background: linear-gradient(transparent 55%, var(--hi) 55%, var(--hi) 92%, transparent 92%); }
+.note { margin: 14px 0 0; color: var(--ink-soft); }
+p { margin: 14px 0 0; }
+
+/* Entries: date in the red margin, text to the right */
+.entries { list-style: none; margin: 14px 0 0; padding: 0; }
+.entries li { position: relative; padding: 4px 0 4px 28px; }
+.entries .when { position: absolute; left: -150px; width: 112px; text-align: right; color: var(--red); font-size: 17px; top: 7px; white-space: nowrap; }
+.entries li::before { content: "→"; color: var(--ink-soft); position: absolute; left: 0; top: 4px; }
+.entries .sub { display: block; color: var(--ink-soft); font-size: 19px; }
+.entries .sub b { color: var(--ink); font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tag { font-size: 15px; color: var(--red); border: 1px solid var(--red); border-radius: 4px; padding: 0 5px; margin-left: 6px; }
+
+/* Skills: bullet + tools in pencil grey */
+.skills li::before { content: "•"; }
+.skills .tools { display: block; color: #6b6b6b; font-size: 18px; }
+
+/* Contact form as lines on the page */
+form { margin-top: 16px; max-width: 560px; display: grid; gap: 6px; }
+form label { color: var(--ink-soft); font-size: 18px; }
+input, textarea { width: 100%; font: inherit; font-size: 21px; color: var(--ink); background: transparent; border: 0;
+	border-bottom: 1.5px solid rgba(31, 58, 122, 0.45); padding: 4px 2px; outline: none; }
+textarea { min-height: 90px; resize: vertical; border: 1.5px solid rgba(31, 58, 122, 0.35); border-radius: 4px; }
+input:focus, textarea:focus { border-color: var(--red); }
+form button { justify-self: start; margin-top: 8px; font: inherit; font-size: 22px; color: var(--ink); background: var(--hi);
+	border: 1.5px solid var(--ink); border-radius: 6px; padding: 2px 16px; cursor: pointer; }
+form button:hover { background: rgba(241, 179, 0, 0.65); }
+
+footer { margin-top: 40px; padding-top: 14px; border-top: 1px dashed rgba(36, 70, 127, 0.25); color: var(--ink-soft); font-size: 18px; }
+
+/* Greeting as a small sticky note */
+.greet { position: fixed; top: 64px; left: 50%; transform: translate(-50%, -12px) rotate(-1deg); z-index: 20; padding: 10px 34px 10px 16px;
+	background: var(--sticky); box-shadow: 0 10px 24px -12px rgba(60, 50, 0, .5); opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; }
+.greet.in { opacity: 1; transform: translate(-50%, 0) rotate(-1deg); pointer-events: auto; }
+.greet strong { display: block; font-weight: 400; font-size: 26px; color: var(--ink); white-space: nowrap; }
+.greet span { font-size: 18px; color: #555; }
+.greet button { position: absolute; top: 4px; right: 8px; border: 0; background: none; font-size: 20px; color: #777; cursor: pointer; }
+
+/* Phones: no margin column; dates go in front of the text */
+@media (max-width: 760px) {
+	body { font-size: 20px; }
+	.page, nav.top .in { padding-left: 22px; padding-right: 18px; }
+	.page::before { left: 12px; width: 1.5px; }
+	nav.top .in { gap: 14px; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+	nav.top .in .cv { margin-left: 0; }
+	.date { position: static; display: block; margin-bottom: 6px; }
+	header.title { padding-top: 28px; }
+	.entries .when { position: static; display: block; width: auto; text-align: left; font-size: 17px; }
+	.sticky { margin-left: 0; padding: 26px 20px 28px; }
+	#chalk-quote { font-size: 25px; }
+	h2 { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) { .greet { transition: opacity .2s; } }
+
+@media (max-width: 760px) {
+	.entries .when { margin-left: 0; }   /* keep dates clear of the red margin line */
+	nav.top .in { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 30px; }
+	nav.top .in a { padding: 6px 0; }
+}
+
+/* Margin doodles (drawn by assets/js/doodles.js) */
+.doodles { position: absolute; top: 0; left: 0; width: 100%; height: 0; pointer-events: none; z-index: 0; }
+.doodle { position: absolute; color: var(--ink); opacity: 0.22; }
